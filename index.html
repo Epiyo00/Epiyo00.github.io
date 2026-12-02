@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <link rel="stylesheet" href="main.css">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pixel Arena — ретро-челленджи</title>
+  </head>
+  <body>
+    <div class="app">
+      <header class="title">
+        <span>PIXEL ARENA.EXE — творческие челленджи</span>
+        <span class="controls">_ □ ×</span>
+      </header>
+
+      <nav class="nav">
+        <span class="logo">▣ PIXEL ARENA</span>
+        <button onclick="show('home')">Главная</button>
+        <button onclick="show('catalog')">Челленджи</button>
+        <button onclick="show('challenge')">Челлендж</button>
+        <button onclick="show('upload')">Загрузить</button>
+        <button onclick="show('work')">Галерея</button>
+        <button onclick="show('profile')">Профиль</button>
+        <button onclick="show('rating')">Рейтинг</button>
+        <button onclick="show('rules')">Правила</button>
+        <button onclick="show('auth')">Войти</button>
+      </nav>
+
+      <main class="content">
+        <section id="home" class="page active">
+          <div class="hero">
+            <span class="badge">СЕЗОН 14 · РЕТРО-ВЫПУСК</span>
+            <h1>Кайфуй. Участвуй. Побеждай.</h1>
+            <p>Творческие челленджи, работы участников и призы.</p>
+            <button class="btn" onclick="show('catalog')">Смотреть челленджи →</button>
+          </div>
+
+          <h2>Челленджи недели</h2>
+          <div class="grid">
+            <article class="card">
+              <div>
+                <div class="thumb"></div>
+                <h3>Ночной город 1995</h3>
+                <p>Нарисуй свой город в пиксель-арте.</p>
+              </div>
+              <button class="btn" onclick="show('challenge')">Открыть</button>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="thumb"></div>
+                <h3>Плеер мечты</h3>
+                <p>Создай интерфейс в стиле 90-х.</p>
+              </div>
+              <button class="btn" onclick="show('challenge')">Открыть</button>
+            </article>
+
+            <article class="card">
+              <div>
+                <div class="thumb"></div>
+                <h3>Старый компьютер</h3>
+                <p>Покажи любимую технику прошлого.</p>
+              </div>
+              <button class="btn" onclick="show('challenge')">Открыть</button>
+            </article>
+          </div>
+        </section>
+
+        <section id="catalog" class="page">
+          <h1>Каталог челленджей</h1>
+          <div class="panel row">
+            <label>
+              Категория
+              <select>
+                <option>Все</option>
+                <option>Пиксель-арт</option>
+                <option>Ретро UI</option>
+              </select>
+            </label>
+            <label>
+              Статус
+              <select>
+                <option>Любой</option>
+                <option>Приём открыт</option>
+                <option>Завершён</option>
+              </select>
+            </label>
+            <button class="btn" onclick="document.getElementById('empty').classList.toggle('hide')">
+              Показать пустое состояние
+            </button>
+          </div>
+
+          <div class="grid">
+            <article class="card">
+              <div class="thumb">PIXEL CITY</div>
+              <h3>Ночной город 1995</h3>
+              <p>124 / 300 участников · приз 15₽</p>
+              <button class="btn" onclick="show('challenge')">Подробнее</button>
+            </article>
+
+            <article class="card">
+              <div class="thumb">RETRO PLAYER</div>
+              <h3>Плеер мечты</h3>
+              <p>89 участников · приз 10₽</p>
+              <button class="btn" onclick="show('challenge')">Подробнее</button>
+            </article>
+
+            <article class="card">
+              <div class="thumb">OLD TECH</div>
+              <h3>Техника прошлого</h3>
+              <p>Старт скоро · призы участникам</p>
+              <button class="btn" onclick="show('challenge')">Подробнее</button>
+            </article>
+          </div>
+
+          <div id="empty" class="panel hide">
+            По выбранным фильтрам ничего не найдено.
+          </div>
+        </section>
+
+        <section id="challenge" class="page">
+          <h1>Ночной город 1995</h1>
+          <div class="hero">
+            <h2>Творческий челлендж</h2>
+            <p>Создай атмосферную сцену ночного города в эстетике 90-х.</p>
+          </div>
+
+          <div class="panel">
+            <b>Условия:</b> оригинальная работа, формат PNG/JPG.
+            <p>Прогресс: 124 / 300</p>
+            <div class="inset">
+              <div style="height:18px;width:42%;background:#000080"></div>
+            </div>
+
+            <div class="tabs">
+              <button class="tab active" onclick="tab(this,'works')">Работы</button>
+              <button class="tab" onclick="tab(this,'discussion')">Обсуждение</button>
+              <button class="tab" onclick="tab(this,'rules-ch')">Правила</button>
+            </div>
+
+            <div id="works" class="inset">
+              Работы участников: Неоновый таксофон · Трамвай №7
+            </div>
+            <div id="discussion" class="inset hide">
+              Обсуждение челленджа: задавайте вопросы и делитесь идеями.
+            </div>
+            <div id="rules-ch" class="inset hide">
+              Одна оригинальная работа на участника.
+            </div>
+
+            <p>
+              <button class="btn" onclick="show('upload')">Загрузить работу</button>
+            </p>
+          </div>
+        </section>
+
+        <section id="upload" class="page">
+          <h1>Загрузка работы</h1>
+          <div class="panel">
+            <p>Шаг 1 — файл → шаг 2 — кадрирование 1:1 → шаг 3 — описание</p>
+            <div class="inset" style="padding:38px;text-align:center;border-style:dashed">
+              Перетащи изображение сюда
+              <br>
+              <button class="btn">Выбрать файл</button>
+            </div>
+
+            <label>
+              Название
+              <input class="field" placeholder="Название работы">
+            </label>
+            <label>
+              Описание
+              <textarea class="field" maxlength="280" rows="3" placeholder="До 280 символов"></textarea>
+            </label>
+
+            <p>
+              <button class="btn"># Пиксель-арт</button>
+              <button class="btn"># Ретро</button>
+            </p>
+
+            <button class="btn" onclick="alert('Работа отправлена!')">Опубликовать</button>
+          </div>
+        </section>
+
+        <section id="work" class="page">
+          <h1>Работа: Неоновый таксофон</h1>
+          <div class="grid" style="grid-template-columns:2fr 1fr">
+            <div class="thumb" style="height:360px">ИЗОБРАЖЕНИЕ РАБОТЫ</div>
+
+            <div class="panel">
+              <p>Автор: <a onclick="show('profile')">@retro_master</a></p>
+              <p>
+                ♥ <span id="likes">412</span>
+                <button class="btn" onclick="document.getElementById('likes').textContent=413">Нравится</button>
+              </p>
+              <p>Челлендж: <a onclick="show('challenge')">Ночной город 1995</a></p>
+
+              <h3>Комментарии · 6</h3>
+              <p>Очень атмосферно!</p>
+              <input class="field" placeholder="Комментарий">
+              <button class="btn">Отправить</button>
+            </div>
+          </div>
+        </section>
+
+        <section id="profile" class="page">
+          <h1>Профиль @retro_master</h1>
+          <div class="panel row">
+            <div style="font-size:54px">☺</div>
+            <div>
+              <b>Уровень 12</b>
+              <p>18 работ · 1 420 баллов · 2 победы</p>
+            </div>
+            <button class="btn">Редактировать профиль</button>
+          </div>
+
+          <h2>Мои работы</h2>
+          <div class="grid">
+            <div class="thumb">РАБОТА 01</div>
+            <div class="thumb">РАБОТА 02</div>
+          </div>
+        </section>
+
+        <section id="rating" class="page">
+          <h1>Рейтинг — Топ-10</h1>
+          <div class="panel">
+            <p>1. @pixel_king — 1 580 баллов (+24)</p>
+            <hr>
+            <p>2. @retro_master — 1 420 баллов (+12)</p>
+            <hr>
+            <p>3. @dos_user — 1 290 баллов (+9)</p>
+            <hr>
+            <p>4. @vga_artist — 1 110 баллов (+15)</p>
+          </div>
+          <div class="panel">Твоё место: 147</div>
+        </section>
+
+        <section id="rules" class="page">
+          <h1>Правила платформы</h1>
+          <div class="grid" style="grid-template-columns:220px 1fr">
+            <div class="panel">
+              1. Участие
+              <br>2. Работы
+              <br>3. Голосование
+              <br>4. Призы
+              <br>5. Авторство
+              <br>6. Нарушения
+            </div>
+            <div class="panel">
+              <h2>Основные правила</h2>
+              <p>Публикуйте только собственные работы и соблюдайте условия челленджа.</p>
+              <table width="100%" border="1" cellpadding="8">
+                <tr>
+                  <th>Нарушение</th>
+                  <th>Последствие</th>
+                </tr>
+                <tr>
+                  <td>Плагиат</td>
+                  <td>Удаление работы</td>
+                </tr>
+                <tr>
+                  <td>Оскорбления</td>
+                  <td>Предупреждение</td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <section id="auth" class="page">
+          <h1>Вход / регистрация</h1>
+          <div class="panel" style="max-width:480px;margin:auto">
+            <div class="tabs">
+              <button class="tab active">Войти</button>
+              <button class="tab">Регистрация</button>
+            </div>
+
+            <label>
+              Email
+              <input class="field" placeholder="user@example.ru">
+            </label>
+            <label>
+              Пароль
+              <input class="field" type="password" placeholder="Пароль">
+            </label>
+
+            <button class="btn">Войти</button>
+            <hr>
+            <button class="btn">Войти через VK</button>
+            <button class="btn">Войти через Яндекс</button>
+          </div>
+        </section>
+
+        <section id="notfound" class="page" style="text-align:center;padding:100px 20px">
+          <div class="panel">
+            <h1>404 — Такой страницы нет</h1>
+            <button class="btn" onclick="show('catalog')">Вернуться в каталог</button>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <b>PIXEL ARENA</b>
+        <span>Творчество · челленджи · ретро-настроение</span>
+        <span>Правила | Контакты | © 2026</span>
+      </footer>
+    </div>
+
+    <script>
+      function show(id) {
+        document.querySelectorAll('.page').forEach(x => x.classList.remove('active'));
+        document.getElementById(id === '404' ? 'notfound' : id).classList.add('active');
+        window.scrollTo(0, 0);
+      }
+
+      function tab(el, id) {
+        el.parentElement.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+        el.classList.add('active');
+        ['works', 'discussion', 'rules-ch'].forEach(x =>
+          document.getElementById(x).classList.toggle('hide', x !== id)
+        );
+      }
+    </script>
+  </body>
+</html>
