@@ -268,17 +268,29 @@ a {
   border-style: solid;
   border-color: #000000 transparent transparent transparent;
 }
-
-.btn:hover + .tooltip-dialog,
-.btn:focus-within + .tooltip-dialog {
-  opacity: 1;
-  pointer-events: auto;
+.btn-wrapper:hover .tooltip-dialog,
+.btn-wrapper:focus-within .tooltip-dialog {
+    opacity: 1;
+    pointer-events: auto;
 }
-
 .btn {
   position: relative; 
 }
 .btn-wrapper {
     position: relative;
     display: inline-block;
+}
+.challenge-list {
+    list-style: none;
+    padding: 0;
+    margin: 12px 0 0 0;
+}
+
+.challenge-list li {
+    padding: 8px 0;
+    border-bottom: 1px solid #374151;
+}
+
+.challenge-list li:last-child {
+    border-bottom: none;
 }
