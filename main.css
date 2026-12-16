@@ -266,15 +266,19 @@ a {
   margin-left: -8px;
   border-width: 8px;
   border-style: solid;
-  border-color: #1f2937 transparent transparent transparent;
+  border-color: #000000 transparent transparent transparent;
 }
 
 .btn:hover + .tooltip-dialog,
 .btn:focus-within + .tooltip-dialog {
-  opacity: 0;
+  opacity: 1;
   pointer-events: auto;
 }
 
 .btn {
   position: relative; 
+}
+.btn-wrapper {
+    position: relative;
+    display: inline-block;
 }
