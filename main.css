@@ -271,7 +271,7 @@ a {
 
 .btn:hover + .tooltip-dialog,
 .btn:focus-within + .tooltip-dialog {
-  opacity: 1;
+  opacity: 0;
   pointer-events: auto;
 }
 
