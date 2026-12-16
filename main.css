@@ -222,24 +222,11 @@ a {
     padding: 30px 18px;
   }
 }
-/* Контейнер для подсказки */
-.tooltip-dialog {
-  position: absolute;
-  bottom: calc(100% + 12px); /* над кнопкой */
-  left: 50%;
-  transform: translateX(-50%);
-  min-width: 240px;
-  padding: 12px 16px;
-  background: #1f2937; /* тёмно-серый фон */
-  color: #fff;
-  font-size: 14px;
-  border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0,0,0,0.3);
-  opacity: 0;
-  pointer-events: none; /* чтобы не мешать наведению */
-  transition: opacity 0.18s ease;
-  z-index: 100;
+.btn-wrapper {
+    position: relative;
+    display: inline-block;
 }
+
 .tooltip-dialog {
   position: absolute;
   bottom: calc(100% + 12px);
@@ -266,21 +253,14 @@ a {
   margin-left: -8px;
   border-width: 8px;
   border-style: solid;
-  border-color: #000000 transparent transparent transparent;
+  border-color: #1f2937 transparent transparent transparent;
 }
 .btn-wrapper:hover .tooltip-dialog,
 .btn-wrapper:focus-within .tooltip-dialog {
     opacity: 1;
     pointer-events: auto;
 }
-.btn-wrapper {
-    position: relative;
-    display: inline-block;
-}
-.btn-wrapper {
-    position: relative;
-    display: inline-block;
-}
+
 .challenge-list {
     list-style: none;
     padding: 0;
